@@ -1,0 +1,138 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.3",
+    "cpu_count": 12,
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel"
+  },
+  "benchmarks": [
+    {
+      "dataset_name": "small_500x9",
+      "input_size_bytes": 44537,
+      "rows": 505,
+      "columns": 9,
+      "timings_ms": {
+        "phase2_upload_and_profile": 320.98,
+        "phase3_statistical_analysis": 631.72,
+        "phase4_data_cleaning": 250.12,
+        "phase5_ml_training_and_cv": 16131.85,
+        "phase6_evidence_verification": 1219.41,
+        "phase7_full_agent_workflow": 17009.23
+      },
+      "peak_traced_python_mb": {
+        "phase2_upload_and_profile": 0.66,
+        "phase3_statistical_analysis": 0.56,
+        "phase4_data_cleaning": 0.95,
+        "phase5_ml_training_and_cv": 3.22,
+        "phase6_evidence_verification": 2.32,
+        "phase7_full_agent_workflow": 3.79
+      },
+      "ml_comparison": {
+        "primary_metric": "f1_weighted",
+        "dummy_baseline_score": 0.3333,
+        "best_model_name": "logistic_regression",
+        "best_model_score": 0.89,
+        "leaderboard": [
+          {
+            "model": "logistic_regression",
+            "primary_score": 0.89,
+            "accuracy": 0.89,
+            "cv_mean": 0.8949,
+            "beats_dummy": true
+          },
+          {
+            "model": "random_forest_classifier",
+            "primary_score": 0.8098,
+            "accuracy": 0.81,
+            "cv_mean": 0.84,
+            "beats_dummy": true
+          },
+          {
+            "model": "decision_tree_classifier",
+            "primary_score": 0.7694,
+            "accuracy": 0.77,
+            "cv_mean": 0.8071,
+            "beats_dummy": true
+          },
+          {
+            "model": "dummy_classifier",
+            "primary_score": 0.3333,
+            "accuracy": 0.5,
+            "cv_mean": 0.3333,
+            "beats_dummy": null
+          }
+        ]
+      },
+      "verification_summary": {
+        "overall_status": "PASS",
+        "total_checks": 143,
+        "passed_checks": 143,
+        "failed_checks": 0
+      }
+    },
+    {
+      "dataset_name": "medium_10000x13",
+      "input_size_bytes": 1215301,
+      "rows": 10100,
+      "columns": 13,
+      "timings_ms": {
+        "phase2_upload_and_profile": 2026.94,
+        "phase3_statistical_analysis": 2115.82,
+        "phase4_data_cleaning": 1957.12,
+        "phase5_ml_training_and_cv": 27373.98,
+        "phase6_evidence_verification": 2404.77,
+        "phase7_full_agent_workflow": 58223.41
+      },
+      "peak_traced_python_mb": {
+        "phase2_upload_and_profile": 9.75,
+        "phase3_statistical_analysis": 8.47,
+        "phase4_data_cleaning": 13.56,
+        "phase5_ml_training_and_cv": 8.62,
+        "phase6_evidence_verification": 16.94,
+        "phase7_full_agent_workflow": 17.87
+      },
+      "ml_comparison": {
+        "primary_metric": "f1_weighted",
+        "dummy_baseline_score": 0.3333,
+        "best_model_name": "logistic_regression",
+        "best_model_score": 0.895,
+        "leaderboard": [
+          {
+            "model": "logistic_regression",
+            "primary_score": 0.895,
+            "accuracy": 0.895,
+            "cv_mean": 0.897,
+            "beats_dummy": true
+          },
+          {
+            "model": "random_forest_classifier",
+            "primary_score": 0.889,
+            "accuracy": 0.889,
+            "cv_mean": 0.8849,
+            "beats_dummy": true
+          },
+          {
+            "model": "decision_tree_classifier",
+            "primary_score": 0.8305,
+            "accuracy": 0.8305,
+            "cv_mean": 0.838,
+            "beats_dummy": true
+          },
+          {
+            "model": "dummy_classifier",
+            "primary_score": 0.3333,
+            "accuracy": 0.5,
+            "cv_mean": 0.3333,
+            "beats_dummy": null
+          }
+        ]
+      },
+      "verification_summary": {
+        "overall_status": "PASS",
+        "total_checks": 243,
+        "passed_checks": 243,
+        "failed_checks": 0
+      }
+    }
+  ]
+}

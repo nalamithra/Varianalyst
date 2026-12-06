@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0B0C10;
+  --background-secondary: #101219;
+  --surface: #151821;
+  --surface-elevated: #1B1F2A;
+  --surface-hover: #212636;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --text-primary: #F0F0F2;
+  --text-secondary: #A1A5B3;
+  --text-muted: #707585;
+  --accent-primary: #9274D8;
+  --accent-secondary: #91B9D9;
+  --success: #79B99B;
+  --warning: #D6B477;
+  --danger: #D78383;
+
+  /* Compatibility aliases preserved cleanly */
+  --va-bg: var(--background);
+  --va-bg-secondary: var(--background-secondary);
+  --va-surface: var(--surface);
+  --va-surface-elevated: var(--surface-elevated);
+  --va-surface-hover: var(--surface-hover);
+  --va-border: var(--border);
+  --va-border-strong: var(--border-strong);
+  --va-text: var(--text-primary);
+  --va-text-secondary: var(--text-secondary);
+  --va-text-muted: var(--text-muted);
+  --va-violet: var(--accent-primary);
+  --va-cyan: var(--accent-secondary);
+  --va-teal: var(--success);
+}
+
+html {
+  background-color: var(--background);
+  color: var(--text-primary);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  letter-spacing: -0.015em;
+}
+
+.font-grotesk {
+  font-family: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+/* Landing v3 precision pointer mode (desktop fine pointer only; preserves native text/input cursor) */
+@media (pointer: fine) {
+  .va-custom-cursor-active,
+  .va-custom-cursor-active button,
+  .va-custom-cursor-active a {
+    cursor: none;
+  }
+
+  .va-custom-cursor-active input,
+  .va-custom-cursor-active textarea,
+  .va-custom-cursor-active select,
+  .va-custom-cursor-active [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.va-surface {
+  background-color: rgba(21, 24, 33, 0.92);
+  border-color: var(--border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.va-elevated {
+  background-color: var(--surface-elevated);
+  border-color: var(--border);
+}
+
+.va-border {
+  border-color: var(--border);
+}
+
+.va-text-secondary {
+  color: var(--text-secondary);
+}
+
+.va-text-muted {
+  color: var(--text-muted);
+}
+
+/* Interactive editorial card restraint */
+.va-card-interactive {
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.va-card-interactive:hover {
+  border-color: rgba(146, 116, 216, 0.34);
+  box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Subtle editorial architectural grid */
+.va-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.va-subtle-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Intentional subtle entrance animation for route content */
+@keyframes vaFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.va-page-enter {
+  animation: vaFadeSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Accessible visible focus rings */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .va-page-enter,
+  .va-card-interactive {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Restrained dark scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 165, 179, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 165, 179, 0.38);
+}
